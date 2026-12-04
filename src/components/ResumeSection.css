@@ -1,0 +1,154 @@
+.resume-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto;
+  gap: 2.5rem;
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-secondary);
+  position: relative;
+}
+
+.resume-band::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: var(--accent);
+}
+
+.resume-band__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.resume-band__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.resume-band__copy {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  max-width: 58ch;
+  margin-bottom: 1.5rem;
+}
+
+.resume-band__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.resume-fact__label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.resume-fact__value {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.resume-band__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 220px;
+}
+
+.resume-band__placeholder {
+  padding: 1rem;
+  border: 1px dashed var(--border-strong);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Resume PDF Modal */
+.resume-modal {
+  width: min(960px, 100%);
+  height: min(90vh, 880px);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-editorial);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalRise 0.35s var(--ease-cinematic) forwards;
+}
+
+.resume-modal__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-primary);
+}
+
+.resume-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.resume-modal__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.resume-modal__body {
+  flex: 1;
+  background-color: #1a1a1a;
+}
+
+.resume-modal__frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 900px) {
+  .resume-band {
+    grid-template-columns: 1fr;
+  }
+  .resume-band__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .resume-band__facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .resume-band__actions .btn {
+    width: 100%;
+  }
+}

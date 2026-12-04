@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAHEVEEN SHAIKH — Computer Engineering Student &amp; Aspiring Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Maheveen Shaikh (Shaikh Maheveen Jahan), Third-Year B.E. Computer Engineering Student at Vasantdada Patil College of Engineering and Aspiring Full Stack Developer."
+    />
+    <meta
+      name="keywords"
+      content="Maheveen Shaikh, Shaikh Maheveen Jahan, Full Stack Developer, Computer Engineering, Portfolio, UI/UX Design, Web Development"
+    />
+    <meta name="author" content="Maheveen Shaikh" />
+    <meta property="og:title" content="MAHEVEEN SHAIKH — Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Building ideas into meaningful digital experiences. Computer Engineering student, creative thinker, and aspiring Full Stack Developer."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Editorial Typography: Bebas Neue, Cormorant Garamond, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme before paint to prevent light/dark flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ms-portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
