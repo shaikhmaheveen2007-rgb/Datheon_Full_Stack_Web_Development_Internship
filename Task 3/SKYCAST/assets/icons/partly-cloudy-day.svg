@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="pcSun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="55%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#F77F00"/>
+    </radialGradient>
+    <linearGradient id="pcCloud" x1="16" y1="24" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCE7F3"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#FFD166" stroke-width="2.6" stroke-linecap="round">
+    <line x1="23" y1="8" x2="23" y2="12"/>
+    <line x1="9" y1="22" x2="13" y2="22"/>
+    <line x1="13" y1="12" x2="16" y2="15"/>
+    <line x1="33" y1="12" x2="30" y2="15"/>
+    <line x1="13" y1="32" x2="16" y2="29"/>
+  </g>
+  <circle cx="23" cy="22" r="10" fill="url(#pcSun)"/>
+  <path d="M47 49H19.5C14.25 49 10 44.75 10 39.5C10 34.56 13.78 30.5 18.61 30.05C20.5 24.78 25.54 21 31.5 21C38.96 21 45 27.04 45 34.5C45 34.72 44.99 34.94 44.98 35.16C45.64 35.05 46.31 35 47 35C50.87 35 54 38.13 54 42C54 45.87 50.87 49 47 49Z" fill="url(#pcCloud)"/>
+</svg>

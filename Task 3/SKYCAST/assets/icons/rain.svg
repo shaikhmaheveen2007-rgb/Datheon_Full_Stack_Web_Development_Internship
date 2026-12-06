@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rainCloud" x1="12" y1="14" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <path d="M47.5 40H17.5C12.25 40 8 35.75 8 30.5C8 25.56 11.78 21.5 16.61 21.05C18.5 15.78 23.54 12 29.5 12C36.96 12 43 18.04 43 25.5C43 25.72 42.99 25.94 42.98 26.16C43.64 26.05 44.31 26 45 26C48.87 26 52 29.13 52 33C52 36.87 48.87 40 47.5 40Z" fill="url(#rainCloud)"/>
+  <g stroke="url(#dropGrad)" stroke-width="3.2" stroke-linecap="round">
+    <line x1="21" y1="45" x2="18" y2="54"/>
+    <line x1="32" y1="45" x2="29" y2="56"/>
+    <line x1="43" y1="45" x2="40" y2="54"/>
+  </g>
+</svg>

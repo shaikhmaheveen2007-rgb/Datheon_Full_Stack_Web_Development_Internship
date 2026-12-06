@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEVELUP — Your Productivity Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="floatingXpContainer" class="floating-xp-container" aria-hidden="true"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <img src="./assets/images/logo.svg" alt="LEVELUP logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">LEVELUP</span>
+            <span class="brand-tagline">Turn your goals into achievements.</span>
+          </div>
+        </a>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Sidebar Adventurer Card -->
+      <div class="sidebar-profile-card">
+        <div class="profile-top">
+          <div class="avatar-badge" id="sidebarAvatar">L1</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="sidebarUserName">Adventurer</div>
+            <div class="profile-level" id="sidebarLevelTitle">Lv. 1 • Beginner</div>
+          </div>
+        </div>
+        <div class="mini-xp-wrap">
+          <div class="mini-xp-labels">
+            <span id="sidebarXpText">0 XP</span>
+            <span id="sidebarNextXpText">Next: 50 XP</span>
+          </div>
+          <div class="progress-track progress-track-sm">
+            <div class="progress-fill" id="sidebarXpBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-page="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>My Tasks</span>
+          <span class="nav-badge" id="navPendingCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-page="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span>Adventure Map</span>
+        </button>
+        <button class="nav-item" type="button" data-page="achievements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>Achievements</span>
+          <span class="nav-badge nav-badge-accent" id="navAchievementCount">0/12</span>
+        </button>
+        <button class="nav-item" type="button" data-page="stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>Statistics</span>
+        </button>
+        <button class="nav-item" type="button" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="world-pill" id="sidebarCurrentWorld">
+          <span class="world-dot"></span>
+          <span>Stage 1: Starting Village</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Sticky Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading" id="topbarTitle">Dashboard</h1>
+            <p class="page-subheading" id="topbarSubtitle">Your Productivity Adventure</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="streak-pill" title="Current Daily Streak">
+            <svg class="flame-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2c.3 2.7 1.8 4.6 3.5 6.3 1.8 1.8 3 3.7 3 6.2a7 7 0 1 1-14 0c0-1.7.7-3.3 1.8-4.5.3 1.2 1.1 2 2.2 2.2-.3-2 .4-4.1 1.7-5.8.7-.9 1.3-2.3 1.8-4.4z"/></svg>
+            <span id="topbarStreakCount">0d</span>
+          </div>
+
+          <button id="themeToggleBtn" class="icon-btn theme-toggle" type="button" aria-label="Toggle Light and Dark mode" title="Toggle Light / Dark Mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <button id="topbarAddTaskBtn" class="btn btn-primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Task</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- ===================== PAGE 1: DASHBOARD ===================== -->
+        <section id="page-dashboard" class="page active" aria-labelledby="topbarTitle">
+          <!-- Welcome Hero Card -->
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-date-badge" id="dashDate">Sunday, December 6, 2026</div>
+              <h2 class="hero-title">Ready to level up today?</h2>
+              <p class="hero-motivation" id="dashMotivation">Small consistent quests build legendary momentum.</p>
+
+              <div class="hero-level-panel">
+                <div class="hero-level-header">
+                  <div class="level-pill">
+                    <span class="level-number" id="dashLevelBadge">Level 1</span>
+                    <span class="level-title" id="dashLevelTitle">Beginner</span>
+                  </div>
+                  <div class="xp-counter">
+                    <strong id="dashCurrentXp">0</strong>
+                    <span id="dashNextLevelXp">/ 50 XP</span>
+                  </div>
+                </div>
+                <div class="progress-track progress-track-lg">
+                  <div class="progress-fill progress-fill-animated" id="dashXpBar" style="width: 0%"></div>
+                </div>
+                <div class="hero-level-foot">
+                  <span id="dashXpHint">50 XP needed to reach Level 2 — Explorer</span>
+                  <span id="dashWorldBadge">Stage 1: Starting Village</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Daily Progress Ring Card -->
+            <div class="daily-progress-card">
+              <div class="ring-wrapper">
+                <svg class="progress-ring" viewBox="0 0 140 140">
+                  <defs>
+                    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#818CF8"/>
+                      <stop offset="50%" stop-color="#C084FC"/>
+                      <stop offset="100%" stop-color="#34D399"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="70" cy="70" r="56" />
+                  <circle class="ring-fg" id="dailyRingCircle" cx="70" cy="70" r="56" />
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-percent" id="dailyProgressPercent">0%</span>
+                  <span class="ring-label">Today</span>
+                </div>
+              </div>
+              <div class="daily-progress-info">
+                <h3 id="dailyProgressTitle">Your daily progress: 0%</h3>
+                <p id="dailyProgressDetail">0 of 0 tasks due today completed</p>
+                <div class="progress-track progress-track-sm">
+                  <div class="progress-fill progress-fill-emerald" id="dailyHorizontalBar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Productivity Stat Cards -->
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Tasks</span>
+                <strong class="stat-value" id="statTotalTasks">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Completed Tasks</span>
+                <strong class="stat-value" id="statCompletedTasks">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Pending Tasks</span>
+                <strong class="stat-value" id="statPendingTasks">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Today's Tasks</span>
+                <strong class="stat-value" id="statTodayTasks">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Current Streak</span>
+                <strong class="stat-value" id="statCurrentStreak">0 days</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon stat-icon-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total XP Earned</span>
+                <strong class="stat-value" id="statTotalXp">0 XP</strong>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Actions & Today's Quests Split -->
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Quick Actions</h3>
+                  <p class="card-subtitle">Jump right into your productivity flow</p>
+                </div>
+              </div>
+              <div class="quick-actions-grid">
+                <button class="quick-action-btn qa-primary" type="button" id="qaAddTask">
+                  <span class="qa-icon">+</span>
+                  <span class="qa-text">
+                    <strong>Add New Task</strong>
+                    <small>Create a quest &amp; earn XP</small>
+                  </span>
+                </button>
+                <button class="quick-action-btn" type="button" data-go-page="tasks">
+                  <span class="qa-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </span>
+                  <span class="qa-text">
+                    <strong>View All Tasks</strong>
+                    <small>Manage, filter &amp; complete</small>
+                  </span>
+                </button>
+                <button class="quick-action-btn" type="button" data-go-page="achievements">
+                  <span class="qa-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/></svg>
+                  </span>
+                  <span class="qa-text">
+                    <strong>View Achievements</strong>
+                    <small>Inspect unlocked badges</small>
+                  </span>
+                </button>
+                <button class="quick-action-btn" type="button" data-go-page="map">
+                  <span class="qa-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+                  </span>
+                  <span class="qa-text">
+                    <strong>Open Adventure Map</strong>
+                    <small>Explore your RPG journey</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Focus Quests</h3>
+                  <p class="card-subtitle">Active tasks due today or up next</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" type="button" data-go-page="tasks">See all →</button>
+              </div>
+              <div id="dashboardFocusList" class="focus-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== PAGE 2: MY TASKS ===================== -->
+        <section id="page-tasks" class="page" aria-label="My Tasks">
+          <div class="card tasks-toolbar-card">
+            <div class="filter-tabs" id="taskStatusTabs" role="tablist" aria-label="Task Status Filters">
+              <button class="filter-tab active" type="button" data-filter="all">All Tasks</button>
+              <button class="filter-tab" type="button" data-filter="active">Active Tasks</button>
+              <button class="filter-tab" type="button" data-filter="completed">Completed Tasks</button>
+              <button class="filter-tab" type="button" data-filter="today">Today's Tasks</button>
+              <button class="filter-tab" type="button" data-filter="upcoming">Upcoming Tasks</button>
+              <button class="filter-tab" type="button" data-filter="overdue">Overdue Tasks</button>
+            </div>
+
+            <div class="tasks-controls-row">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="taskSearchInput" type="search" placeholder="Search tasks by title..." aria-label="Search tasks by title" />
+              </div>
+
+              <div class="select-group">
+                <select id="categoryFilterSelect" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Work">Work</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Study">Study</option>
+                  <option value="Health">Health</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <select id="priorityFilterSelect" aria-label="Filter by priority">
+                  <option value="all">All Priorities</option>
+                  <option value="High">High (+30 XP)</option>
+                  <option value="Medium">Medium (+20 XP)</option>
+                  <option value="Low">Low (+10 XP)</option>
+                </select>
+
+                <select id="sortSelect" aria-label="Sort tasks">
+                  <option value="dueDate">Sort: Due Date</option>
+                  <option value="newest">Sort: Newest</option>
+                  <option value="priority">Sort: Priority</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="tasks-summary-bar">
+            <span id="tasksResultSummary">Showing 0 tasks</span>
+            <button id="resetFiltersBtn" class="btn btn-ghost btn-sm hidden" type="button">Clear Filters</button>
+          </div>
+
+          <div id="taskListContainer" class="task-list"></div>
+        </section>
+
+        <!-- ===================== PAGE 3: ADVENTURE MAP ===================== -->
+        <section id="page-map" class="page" aria-label="Adventure Map">
+          <div class="map-header-banner card">
+            <div class="map-banner-info">
+              <span class="eyebrow">RPG PROGRESSION WORLD</span>
+              <h2>Your Adventure Journey</h2>
+              <p>Complete tasks to earn XP, level up, and unlock new realms across the productivity realm.</p>
+            </div>
+            <div class="map-banner-stats">
+              <div class="map-stat-pill">
+                <span>Current Realm</span>
+                <strong id="mapCurrentStageName">Starting Village</strong>
+              </div>
+              <div class="map-stat-pill">
+                <span>Stages Unlocked</span>
+                <strong id="mapUnlockedRatio">1 / 10</strong>
+              </div>
+              <div class="map-stat-pill">
+                <span>Total XP</span>
+                <strong id="mapTotalXp">0 XP</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="card map-canvas-card">
+              <div class="map-progress-header">
+                <span>Realm Exploration Progress</span>
+                <strong id="mapProgressPercent">10%</strong>
+              </div>
+              <div class="progress-track progress-track-md">
+                <div class="progress-fill" id="mapGlobalProgressBar" style="width: 10%"></div>
+              </div>
+              <div id="adventureMapContainer" class="adventure-map-board"></div>
+            </div>
+
+            <aside class="card stage-inspector-card" id="stageInspector">
+              <div class="inspector-badge" id="inspectorStatusBadge">Current Stage</div>
+              <div class="inspector-icon" id="inspectorIcon"></div>
+              <h3 id="inspectorTitle">Starting Village</h3>
+              <p class="inspector-level" id="inspectorLevel">Level 1 • 0 XP Required</p>
+              <p class="inspector-desc" id="inspectorDesc"></p>
+
+              <div class="inspector-box">
+                <span class="inspector-box-label">Milestone Reward</span>
+                <strong id="inspectorReward">Traveler's Compass</strong>
+              </div>
+
+              <div class="inspector-box">
+                <span class="inspector-box-label">Unlock Progress</span>
+                <div class="progress-track progress-track-sm">
+                  <div class="progress-fill" id="inspectorProgressBar" style="width: 100%"></div>
+                </div>
+                <small id="inspectorProgressText">Unlocked!</small>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== PAGE 4: ACHIEVEMENTS ===================== -->
+        <section id="page-achievements" class="page" aria-label="Achievements and Badges">
+          <div class="card achievements-header-card">
+            <div>
+              <span class="eyebrow">TROPHY VAULT</span>
+              <h2>Achievements &amp; Collectible Badges</h2>
+              <p>Reach task milestones, stay consistent, and collect every badge on your journey.</p>
+            </div>
+            <div class="achievements-summary">
+              <div class="ach-counter-ring">
+                <strong id="achUnlockedCount">0 / 12</strong>
+                <span>Unlocked</span>
+              </div>
+              <div class="ach-filter-pills" id="achFilterPills">
+                <button class="chip active" type="button" data-ach-filter="all">All</button>
+                <button class="chip" type="button" data-ach-filter="unlocked">Unlocked</button>
+                <button class="chip" type="button" data-ach-filter="locked">Locked</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="achievementsGrid" class="achievements-grid"></div>
+        </section>
+
+        <!-- ===================== PAGE 5: STATISTICS ===================== -->
+        <section id="page-stats" class="page" aria-label="Statistics and Productivity Analytics">
+          <div class="analytics-kpi-row">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Tasks Created</span>
+              <strong class="kpi-value" id="analyticsTotalCreated">0</strong>
+              <span class="kpi-sub" id="analyticsActiveTasks">0 active in list</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Tasks Completed</span>
+              <strong class="kpi-value" id="analyticsTotalCompleted">0</strong>
+              <span class="kpi-sub">All-time completions</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Completion Rate</span>
+              <strong class="kpi-value" id="analyticsCompletionRate">0%</strong>
+              <div class="progress-track progress-track-sm" style="margin-top: 8px;">
+                <div class="progress-fill progress-fill-emerald" id="analyticsCompletionBar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Current / Longest Streak</span>
+              <strong class="kpi-value" id="analyticsStreaks">0d / 0d</strong>
+              <span class="kpi-sub">Consecutive productive days</span>
+            </div>
+          </div>
+
+          <div class="analytics-charts-grid">
+            <!-- Weekly Productivity Chart -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Weekly Productivity</h3>
+                  <p class="card-subtitle">Tasks completed over the last 7 days</p>
+                </div>
+              </div>
+              <div id="weeklyChartContainer" class="bar-chart-container"></div>
+            </div>
+
+            <!-- Tasks Completed by Category -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Tasks by Category</h3>
+                  <p class="card-subtitle">Completed vs total across categories</p>
+                </div>
+              </div>
+              <div id="categoryChartContainer" class="category-bars-container"></div>
+            </div>
+
+            <!-- XP Earned Over Time -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">XP Earned Over Time</h3>
+                  <p class="card-subtitle">Cumulative &amp; daily XP over the past 14 days</p>
+                </div>
+              </div>
+              <div id="xpChartContainer" class="svg-chart-container"></div>
+            </div>
+
+            <!-- Monthly Productivity -->
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Monthly Productivity</h3>
+                  <p class="card-subtitle" id="monthlySummarySubtitle">Last 30 days completion overview</p>
+                </div>
+              </div>
+              <div id="monthlyChartContainer" class="monthly-chart-container"></div>
+            </div>
+          </div>
+
+          <!-- Daily Streak Calendar & Milestones -->
+          <div class="analytics-charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Activity Calendar</h3>
+                  <p class="card-subtitle" id="calendarMonthLabel">Current Month</p>
+                </div>
+                <div class="calendar-nav">
+                  <button class="btn btn-ghost btn-sm" type="button" id="calPrevBtn" aria-label="Previous month">←</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="calNextBtn" aria-label="Next month">→</button>
+                </div>
+              </div>
+              <div id="streakCalendarContainer" class="streak-calendar"></div>
+              <div class="calendar-legend">
+                <span>Less</span>
+                <span class="legend-dot level-0"></span>
+                <span class="legend-dot level-1"></span>
+                <span class="legend-dot level-2"></span>
+                <span class="legend-dot level-3"></span>
+                <span>More</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Streak Milestone Rewards</h3>
+                  <p class="card-subtitle">Stay consistent to unlock bonus XP &amp; trophies</p>
+                </div>
+              </div>
+              <div id="streakMilestonesContainer" class="streak-milestones-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== PAGE 6: SETTINGS ===================== -->
+        <section id="page-settings" class="page" aria-label="Settings">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Adventurer Profile &amp; Status</h3>
+                  <p class="card-subtitle">Your current productivity rank and XP summary</p>
+                </div>
+              </div>
+
+              <div class="settings-status-banner">
+                <div class="avatar-badge avatar-badge-lg" id="settingsAvatar">L1</div>
+                <div>
+                  <h4 id="settingsLevelText">Level 1 — Beginner</h4>
+                  <p id="settingsXpText">0 Total XP • 0 Tasks Completed</p>
+                </div>
+              </div>
+
+              <form id="preferencesForm" class="settings-form">
+                <div class="form-group">
+                  <label for="prefUserName">Adventurer Name</label>
+                  <input id="prefUserName" type="text" maxlength="32" placeholder="Adventurer" />
+                </div>
+                <div class="form-group">
+                  <label for="prefDailyGoal">Daily Task Goal (for motivation)</label>
+                  <input id="prefDailyGoal" type="number" min="1" max="50" value="5" />
+                </div>
+                <button class="btn btn-primary" type="submit">Save Preferences</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Appearance &amp; Theme</h3>
+                  <p class="card-subtitle">Customize how LEVELUP looks</p>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Dark Navy Mode</strong>
+                  <p class="setting-desc">Switch between crisp Light Lavender and sleek Dark Navy theme.</p>
+                </div>
+                <label class="switch" aria-label="Toggle Dark Mode">
+                  <input type="checkbox" id="settingsThemeCheckbox" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Restore Default Preferences</strong>
+                  <p class="setting-desc">Resets theme, adventurer name, and daily goal without deleting tasks or XP.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button" id="restoreDefaultsBtn">Restore Defaults</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Load Sample Quests</strong>
+                  <p class="setting-desc">Add a curated starter pack of sample tasks to explore filters and streaks.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button" id="loadDemoTasksBtn">Load Samples</button>
+              </div>
+            </div>
+
+            <div class="card danger-zone-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Data Management</h3>
+                  <p class="card-subtitle">All data is saved locally in your browser's localStorage</p>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Clear All Tasks</strong>
+                  <p class="setting-desc">Delete all tasks from your task list. Keeps your earned XP, level, and badges.</p>
+                </div>
+                <button class="btn btn-danger-outline btn-sm" type="button" id="clearTasksBtn">Clear Tasks</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Reset All Progress</strong>
+                  <p class="setting-desc">Permanently erase all tasks, XP, levels, achievements, and streaks.</p>
+                </div>
+                <button class="btn btn-danger btn-sm" type="button" id="resetAllBtn">Reset Everything</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== TASK CREATE / EDIT MODAL ===================== -->
+  <div id="taskModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="taskModalTitle">Create New Quest</h2>
+        <button class="icon-btn" type="button" id="closeTaskModalBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="taskForm" class="modal-body">
+        <input type="hidden" id="taskIdInput" />
+
+        <div class="form-group">
+          <label for="taskTitleInput">Task Title <span class="required">*</span></label>
+          <input id="taskTitleInput" type="text" required maxlength="100" placeholder="e.g., Complete quarterly roadmap presentation" />
+        </div>
+
+        <div class="form-group">
+          <label for="taskDescInput">Description</label>
+          <textarea id="taskDescInput" rows="3" maxlength="400" placeholder="Add notes, subtasks, or acceptance criteria..."></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="taskCategoryInput">Category</label>
+            <select id="taskCategoryInput">
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+              <option value="Health">Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskPriorityInput">Priority (XP Reward)</label>
+            <select id="taskPriorityInput">
+              <option value="Low">Low (+10 XP)</option>
+              <option value="Medium" selected>Medium (+20 XP)</option>
+              <option value="High">High (+30 XP)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="taskDueDateInput">Due Date</label>
+            <input id="taskDueDateInput" type="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="taskEstTimeInput">Estimated Time (optional)</label>
+            <input id="taskEstTimeInput" type="text" maxlength="30" placeholder="e.g., 30 min, 1.5 hrs" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" type="button" id="cancelTaskModalBtn">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="saveTaskSubmitBtn">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== CONFIRMATION MODAL ===================== -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Confirm Action</h2>
+        <button class="icon-btn" type="button" id="closeConfirmModalBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" id="cancelConfirmBtn">Cancel</button>
+        <button class="btn btn-danger" type="button" id="acceptConfirmBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== LEVEL UP CELEBRATION MODAL ===================== -->
+  <div id="levelUpModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelUpTitle">
+    <div class="modal-card modal-card-celebration">
+      <div class="celebration-glow"></div>
+      <div class="celebration-crest" id="levelUpCrest">LV 2</div>
+      <span class="eyebrow">NEW RANK ACHIEVED</span>
+      <h2 id="levelUpTitle">LEVEL UP!</h2>
+      <p class="celebration-subtitle">LEVEL UP! You're getting better every day!</p>
+      <div class="celebration-rank-box">
+        <span id="levelUpOldRank">Level 1 • Beginner</span>
+        <span class="arrow">→</span>
+        <strong id="levelUpNewRank">Level 2 • Explorer</strong>
+      </div>
+      <p class="celebration-stage-unlock" id="levelUpStageMsg">New Adventure Map Stage Unlocked: Forest of Focus!</p>
+      <button class="btn btn-primary btn-lg" type="button" id="closeLevelUpBtn">Continue Adventure</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

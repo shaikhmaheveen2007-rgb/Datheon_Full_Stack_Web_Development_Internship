@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mistCloud" x1="14" y1="14" x2="50" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <path d="M46 34H18C13.58 34 10 30.42 10 26C10 21.84 13.18 18.42 17.24 18.04C18.92 13.38 23.36 10 28.6 10C35.23 10 40.6 15.37 40.6 22C40.6 22.19 40.59 22.38 40.58 22.57C41.17 22.47 41.78 22.42 42.4 22.42C45.82 22.42 48.6 25.2 48.6 28.62C48.6 32.04 46 34 46 34Z" fill="url(#mistCloud)"/>
+  <g stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round">
+    <line x1="12" y1="41" x2="52" y2="41"/>
+    <line x1="16" y1="48" x2="48" y2="48"/>
+    <line x1="22" y1="55" x2="42" y2="55"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "skycast-weather-app",
+  "version": "1.0.0",
+  "description": "SKYCAST — Real-time weather forecast & climate telemetry app with local OpenWeatherMap API proxy.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --use-system-ca server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="stmCloud" x1="12" y1="12" x2="50" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="28" y1="36" x2="36" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <path d="M47.5 39H17.5C12.25 39 8 34.75 8 29.5C8 24.56 11.78 20.5 16.61 20.05C18.5 14.78 23.54 11 29.5 11C36.96 11 43 17.04 43 24.5C43 24.72 42.99 24.94 42.98 25.16C43.64 25.05 44.31 25 45 25C48.87 25 52 28.13 52 32C52 35.87 48.87 39 47.5 39Z" fill="url(#stmCloud)"/>
+  <polygon points="34,35 24,47 31,47 28,58 40,44 33,44" fill="url(#boltGrad)"/>
+  <line x1="18" y1="44" x2="15" y2="52" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="45" y1="44" x2="42" y2="52" stroke="#60A5FA" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

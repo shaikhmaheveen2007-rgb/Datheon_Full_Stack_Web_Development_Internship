@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON AURA — Curated Essentials &amp; Modern Objects</title>
+  <meta name="description" content="A curated modern e-commerce storefront featuring refined clothing, fine jewelry, and minimalist electronics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Editorial Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Store promotion">
+    <p>Complimentary express shipping across India on orders above ₹2,999 &middot; Curated Autumn Collection</p>
+  </div>
+
+  <!-- Sticky Minimalist Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <a href="#top" class="brand-logo" aria-label="Maison Aura Home">
+        <span class="brand-wordmark">MAISON AURA</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary categories">
+        <button type="button" class="nav-link is-active" data-nav-category="all">Shop All</button>
+        <button type="button" class="nav-link" data-nav-category="clothing">Clothing</button>
+        <button type="button" class="nav-link" data-nav-category="jewelry">Jewelry</button>
+        <button type="button" class="nav-link" data-nav-category="electronics">Electronics</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="headerSearchBtn" aria-label="Search catalog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="wishlistFilterBtn" aria-label="View saved wishlist items" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span class="action-badge" id="wishlistCount" hidden>0</span>
+        </button>
+
+        <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-label">Bag</span>
+          <span class="cart-count-pill" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+      <button type="button" class="mobile-nav-link" data-nav-category="all">Shop All</button>
+      <button type="button" class="mobile-nav-link" data-nav-category="clothing">Clothing</button>
+      <button type="button" class="mobile-nav-link" data-nav-category="jewelry">Jewelry</button>
+      <button type="button" class="mobile-nav-link" data-nav-category="electronics">Electronics</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Modern Split Editorial Hero Section -->
+    <section class="hero-section" aria-label="Featured collection">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">New Season &middot; Curated Objects</span>
+          <h1 class="hero-title">
+            Quiet luxury for <em>everyday</em> living.
+          </h1>
+          <p class="hero-description">
+            Thoughtfully sourced apparel, architectural fine jewelry, and precision electronics designed to elevate daily rituals with timeless restraint.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary" id="heroShopNowBtn">
+              Shop Now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost" id="heroPopularBtn">
+              Explore Top Rated
+            </button>
+          </div>
+
+          <div class="hero-metrics" aria-label="Store highlights">
+            <div class="metric-item">
+              <span class="metric-value">Curated</span>
+              <span class="metric-label">3 Core Categories</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">4.5 / 5</span>
+              <span class="metric-label">Verified Quality</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">Free</span>
+              <span class="metric-label">Shipping Over &#8377;2,999</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="assets/hero-editorial.jpg"
+              alt="Curated beige wool coat, minimalist gold jewelry, and matte black wireless headphones in warm studio sunlight"
+              class="hero-image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="catalog-header">
+          <div class="catalog-title-group">
+            <span class="section-eyebrow">The Collection</span>
+            <h2 class="section-title" id="catalogHeading">Curated Catalog</h2>
+          </div>
+          <p class="results-counter" id="resultsCount" aria-live="polite">Loading collection...</p>
+        </div>
+
+        <!-- Filter, Search & Sort Controls -->
+        <div class="catalog-toolbar">
+          <div class="category-filters" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter-pill is-active" data-category="all">All</button>
+            <button type="button" class="filter-pill" data-category="electronics">Electronics</button>
+            <button type="button" class="filter-pill" data-category="jewelry">Jewelry</button>
+            <button type="button" class="filter-pill" data-category="clothing">Clothing</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search pieces, materials..."
+                aria-label="Search products"
+              />
+              <button type="button" class="search-clear-btn" id="clearSearchBtn" aria-label="Clear search" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="sort-field">
+              <label for="sortSelect" class="sr-only">Sort products</label>
+              <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Top Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Saved-Only Banner (shown when wishlist filter is active) -->
+        <div class="wishlist-banner" id="wishlistBanner" hidden>
+          <p>Showing your saved wishlist pieces.</p>
+          <button type="button" class="text-link-btn" id="exitWishlistBtn">Show full catalog</button>
+        </div>
+
+        <!-- Responsive Product Grid -->
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Dynamically populated by js/app.js -->
+        </div>
+
+        <!-- Empty / Error States -->
+        <div class="catalog-state" id="emptyState" hidden>
+          <div class="state-card">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <h3 id="emptyStateTitle">No matching pieces found</h3>
+            <p id="emptyStateMessage">Try adjusting your search or clearing active category filters.</p>
+            <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-wordmark">MAISON AURA</span>
+        <p class="footer-tagline">
+          Modern objects, considered silhouettes, and effortless daily utility.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Categories</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" data-nav-category="all">All Pieces</button></li>
+          <li><button type="button" class="footer-link-btn" data-nav-category="clothing">Clothing</button></li>
+          <li><button type="button" class="footer-link-btn" data-nav-category="jewelry">Jewelry</button></li>
+          <li><button type="button" class="footer-link-btn" data-nav-category="electronics">Electronics</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Client Care</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footerOpenBagBtn">Shopping Bag</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerSavedBtn">Saved Wishlist</button></li>
+          <li><span>Free shipping above &#8377;2,999</span></li>
+          <li><span>30-day complimentary returns</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Maison Aura Studio. Powered by FakeStoreAPI.</p>
+      <p>Prices shown in INR (&#8377;)</p>
+    </div>
+  </footer>
+
+  <!-- Subtle Dark Backdrop Overlay -->
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+  <!-- Slide-Out Right Shopping Cart Drawer -->
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer-header">
+      <div class="cart-title-wrap">
+        <h2 id="cartDrawerTitle">Shopping Bag</h2>
+        <span class="cart-drawer-count" id="drawerItemCount">0 items</span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="closeCartBtn" aria-label="Close shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Indicator -->
+    <div class="shipping-progress-box" id="shippingProgressBox">
+      <p class="shipping-progress-text" id="shippingProgressText">
+        Add &#8377;2,999 more for complimentary shipping
+      </p>
+      <div class="shipping-progress-track" aria-hidden="true">
+        <div class="shipping-progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Cart Items List -->
+    <div class="cart-drawer-body" id="cartItemsContainer">
+      <!-- Dynamically rendered cart items or empty state -->
+    </div>
+
+    <!-- Cart Totals & Checkout CTA -->
+    <div class="cart-drawer-footer" id="cartFooter">
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">&#8377;0</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (18% GST)</span>
+          <span id="cartTax">&#8377;0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="cartShipping">&#8377;0</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row summary-total">
+          <span>Grand Total</span>
+          <span id="cartTotal">&#8377;0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full checkout-cta-btn" id="proceedCheckoutBtn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div
+    class="modal-backdrop"
+    id="quickViewModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quickViewTitle"
+    hidden
+  >
+    <div class="modal-card quick-view-card">
+      <button type="button" class="modal-close-btn" id="closeQuickViewBtn" aria-label="Close product details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div class="quick-view-grid" id="quickViewBody">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Checkout & Order Confirmation Modal -->
+  <div
+    class="modal-backdrop"
+    id="checkoutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+    hidden
+  >
+    <div class="modal-card checkout-modal-card">
+      <button type="button" class="modal-close-btn" id="closeCheckoutBtn" aria-label="Close checkout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView">
+        <div class="modal-header">
+          <span class="section-eyebrow">Express Checkout</span>
+          <h2 id="checkoutModalTitle">Complete Your Order</h2>
+          <p class="checkout-order-meta" id="checkoutOrderSummaryMeta">0 items &middot; Total &#8377;0</p>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="custName">Full Name</label>
+              <input type="text" id="custName" name="custName" placeholder="Aarav Mehta" required />
+            </div>
+            <div class="form-group">
+              <label for="custEmail">Email Address</label>
+              <input type="email" id="custEmail" name="custEmail" placeholder="aarav@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">Street Address</label>
+            <input type="text" id="custAddress" name="custAddress" placeholder="42 Linking Road, Bandra West" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="custCity">City</label>
+              <input type="text" id="custCity" name="custCity" placeholder="Mumbai" required />
+            </div>
+            <div class="form-group">
+              <label for="custPin">PIN Code</label>
+              <input type="text" id="custPin" name="custPin" placeholder="400050" maxlength="6" pattern="[0-9]{6}" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label-text">Payment Method</span>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="UPI" checked />
+                <span>UPI / QR</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Card" />
+                <span>Credit / Debit Card</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="COD" />
+                <span>Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <p class="form-error-msg" id="checkoutFormError" hidden></p>
+
+          <div class="checkout-totals-strip">
+            <div>
+              <span class="totals-strip-label">Amount Payable</span>
+              <strong class="totals-strip-amount" id="checkoutAmountDue">&#8377;0</strong>
+            </div>
+            <button type="submit" class="btn btn-primary" id="placeOrderBtn">
+              Place Order
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div id="orderConfirmationView" class="order-confirmation" hidden>
+        <div class="confirmation-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        <span class="section-eyebrow">Order Confirmed</span>
+        <h2>Thank you for your order</h2>
+        <p class="confirmation-subtitle" id="confirmationSubtitle">
+          A confirmation has been prepared for your records.
+        </p>
+
+        <div class="confirmation-receipt" id="confirmationReceipt">
+          <!-- Dynamically populated -->
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="continueShoppingBtn">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

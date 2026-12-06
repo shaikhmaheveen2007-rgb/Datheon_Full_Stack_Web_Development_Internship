@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SKYCAST — Real-time weather forecasting and climate telemetry dashboard powered by OpenWeatherMap.">
+  <title>SKYCAST — Real-Time Weather &amp; Climate Telemetry</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/skycast-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="weather-cloudy">
+  <!-- Dynamic Weather Atmospheric Backdrop -->
+  <div id="weather-backdrop" class="weather-backdrop" aria-hidden="true">
+    <div class="backdrop-glow backdrop-glow-1"></div>
+    <div class="backdrop-glow backdrop-glow-2"></div>
+    <div id="weather-particles" class="weather-particles"></div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite" aria-label="Loading weather data">
+    <div class="loading-card glass-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loading-text">Fetching live climate telemetry...</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar glass-card">
+      <div class="brand">
+        <img src="./assets/icons/skycast-logo.svg" alt="SKYCAST logo" class="brand-logo" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-name">SKYCAST</span>
+          <span class="brand-tagline">Weather, Wherever Life Takes You.</span>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-form" role="search" novalidate>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="Search any city worldwide (e.g., Mumbai, London, Tokyo)..."
+            autocomplete="off"
+            aria-label="Search city name"
+          >
+          <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search input">
+            &times;
+          </button>
+        </div>
+        <button type="submit" id="search-btn" class="btn btn-primary">
+          Search
+        </button>
+      </form>
+
+      <nav class="nav-controls" aria-label="Dashboard controls">
+        <button type="button" id="location-btn" class="icon-btn" title="Use my current location" aria-label="Use my current location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path>
+            <circle cx="12" cy="12" r="5"></circle>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+          </svg>
+          <span class="btn-label-desktop">Locate</span>
+        </button>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" id="unit-c-btn" class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+          <button type="button" id="unit-f-btn" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="refresh-btn" class="icon-btn" title="Refresh current weather" aria-label="Refresh current weather">
+          <svg id="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M23 4v6h-6"></path>
+            <path d="M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Error / Status Alert Banner -->
+    <div id="error-banner" class="alert-banner hidden" role="alert" aria-live="assertive">
+      <div class="alert-content">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="error-message">Unable to fetch weather data.</span>
+      </div>
+      <button type="button" id="dismiss-error-btn" class="alert-close" aria-label="Dismiss error message">&times;</button>
+    </div>
+
+    <!-- API Key Setup Notice (shown only when placeholder key is untouched) -->
+    <section id="api-setup-banner" class="setup-banner glass-card hidden" aria-label="API Configuration">
+      <div class="setup-info">
+        <h2>OpenWeatherMap API Key Required</h2>
+        <p>
+          To stream live global weather data, set <code>OPENWEATHERMAP_API_KEY</code> in <code>.env</code> (and restart
+          <code>node server.js</code>), add <code>API_KEY</code> in <code>script.js</code>, or paste a key below for
+          this browser session.
+        </p>
+      </div>
+      <form id="api-key-form" class="setup-form">
+        <input
+          type="password"
+          id="session-api-key-input"
+          class="search-input"
+          placeholder="Paste OpenWeatherMap API key for this session..."
+          aria-label="OpenWeatherMap API key"
+        >
+        <button type="submit" class="btn btn-primary">Apply Key</button>
+      </form>
+    </section>
+
+    <main class="dashboard-main">
+      <!-- Welcome Bar -->
+      <section class="welcome-section glass-card" aria-label="Welcome and Quick Cities">
+        <div class="welcome-top">
+          <div>
+            <p class="welcome-heading">Explore the weather around you.</p>
+            <div class="welcome-meta">
+              <span class="selected-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="welcome-location">Awaiting city selection</span>
+              </span>
+              <span id="last-updated" class="last-updated">Last updated: —</span>
+            </div>
+          </div>
+
+          <div class="quick-cities" aria-label="Popular cities">
+            <span class="quick-label">Quick explore:</span>
+            <button type="button" class="city-chip" data-city="Mumbai">Mumbai</button>
+            <button type="button" class="city-chip" data-city="London">London</button>
+            <button type="button" class="city-chip" data-city="Dubai">Dubai</button>
+            <button type="button" class="city-chip" data-city="New York">New York</button>
+            <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+            <button type="button" class="city-chip" data-city="Paris">Paris</button>
+            <button type="button" class="city-chip" data-city="Singapore">Singapore</button>
+            <button type="button" class="city-chip" data-city="Sydney">Sydney</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Current Weather Section -->
+      <section id="current-weather-section" class="current-weather-section glass-card" aria-label="Current Weather">
+        <div class="hero-grid">
+          <div class="hero-primary">
+            <div class="hero-location-row">
+              <div>
+                <h1 id="city-country" class="hero-city">—</h1>
+                <p id="local-datetime" class="hero-datetime">Search a city or use current location</p>
+              </div>
+              <button
+                type="button"
+                id="favorite-toggle-btn"
+                class="favorite-btn"
+                aria-label="Save city to favorites"
+                aria-pressed="false"
+                title="Save to favorites"
+                disabled
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span id="favorite-btn-text">Save</span>
+              </button>
+            </div>
+
+            <div class="hero-temp-block">
+              <div id="current-temp" class="hero-temp">--°C</div>
+              <div class="hero-condition-meta">
+                <p id="weather-condition" class="hero-condition">—</p>
+                <p id="hero-feels-like" class="hero-feels-like">Feels Like —</p>
+                <div class="hero-high-low">
+                  <span id="temp-high">H: —</span>
+                  <span class="divider-dot" aria-hidden="true">&bull;</span>
+                  <span id="temp-low">L: —</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-icon-stage">
+              <img
+                id="weather-icon"
+                src="./assets/icons/partly-cloudy-day.svg"
+                alt="Current weather condition icon"
+                class="hero-weather-icon"
+                width="136"
+                height="136"
+              >
+            </div>
+
+            <div class="sun-cycle-card">
+              <div class="sun-cycle-header">
+                <span>Daylight Cycle</span>
+                <span id="daylight-status" class="daylight-status">—</span>
+              </div>
+              <div class="sun-progress-track" aria-hidden="true">
+                <div id="daylight-progress" class="sun-progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="sun-times-row">
+                <div class="sun-time-item">
+                  <span class="sun-label">Sunrise</span>
+                  <strong id="sunrise-time">—</strong>
+                </div>
+                <div class="sun-time-item sun-time-right">
+                  <span class="sun-label">Sunset</span>
+                  <strong id="sunset-time">—</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weather Advice Strip -->
+        <aside id="weather-advice" class="weather-advice" aria-label="Weather Suggestion">
+          <div class="advice-badge">Advisory</div>
+          <p id="weather-advice-text" class="advice-text">
+            Search for a city to receive real-time weather suggestions.
+          </p>
+          <span class="advice-disclaimer">General suggestion, not medical advice.</span>
+        </aside>
+      </section>
+
+      <!-- Weather Telemetry — Weather at a Glance -->
+      <section class="telemetry-section" aria-labelledby="telemetry-heading">
+        <div class="section-header">
+          <h2 id="telemetry-heading" class="section-title">Weather at a Glance</h2>
+          <p class="section-subtitle">Live atmospheric telemetry</p>
+        </div>
+
+        <div class="telemetry-grid">
+          <!-- 1. Humidity -->
+          <article class="telemetry-card glass-card">
+            <div class="telemetry-top">
+              <span class="telemetry-label">Humidity</span>
+              <span class="telemetry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="humidity-value" class="telemetry-value">—</div>
+            <div class="mini-meter" aria-hidden="true">
+              <div id="humidity-bar" class="mini-meter-fill" style="width: 0%;"></div>
+            </div>
+            <p id="humidity-status" class="telemetry-note">Relative air moisture</p>
+          </article>
+
+          <!-- 2. Wind Speed -->
+          <article class="telemetry-card glass-card">
+            <div class="telemetry-top">
+              <span class="telemetry-label">Wind Speed</span>
+              <span class="telemetry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="wind-speed" class="telemetry-value">—</div>
+            <div class="wind-direction-row">
+              <svg id="wind-compass-arrow" class="wind-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="12 2 19 21 12 17 5 21 12 2"></polygon>
+              </svg>
+              <p id="wind-direction" class="telemetry-note">Direction: —</p>
+            </div>
+          </article>
+
+          <!-- 3. Atmospheric Pressure -->
+          <article class="telemetry-card glass-card">
+            <div class="telemetry-top">
+              <span class="telemetry-label">Atmospheric Pressure</span>
+              <span class="telemetry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 12l4-4"></path>
+                  <path d="M8 16h8"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="pressure-value" class="telemetry-value">—</div>
+            <p id="pressure-status" class="telemetry-note">Barometric reading</p>
+          </article>
+
+          <!-- 4. Visibility -->
+          <article class="telemetry-card glass-card">
+            <div class="telemetry-top">
+              <span class="telemetry-label">Visibility</span>
+              <span class="telemetry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+            <div id="visibility-value" class="telemetry-value">—</div>
+            <p id="visibility-status" class="telemetry-note">Horizontal sight range</p>
+          </article>
+
+          <!-- 5. UV Index -->
+          <article class="telemetry-card glass-card">
+            <div class="telemetry-top">
+              <span class="telemetry-label">UV Index</span>
+              <span class="telemetry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="uv-value" class="telemetry-value telemetry-unavailable">Unavailable</div>
+            <p id="uv-status" class="telemetry-note">Not included in standard 2.5 API tier</p>
+          </article>
+
+          <!-- 6. Feels Like -->
+          <article class="telemetry-card glass-card">
+            <div class="telemetry-top">
+              <span class="telemetry-label">Feels Like</span>
+              <span class="telemetry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="feels-like-value" class="telemetry-value">—</div>
+            <p id="feels-like-note" class="telemetry-note">Apparent thermal sensation</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5-Day Forecast Section -->
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-header">
+          <h2 id="forecast-heading" class="section-title">5-Day Forecast</h2>
+          <p class="section-subtitle">Daily highs, lows, and representative conditions</p>
+        </div>
+
+        <div id="forecast-grid" class="forecast-grid">
+          <div class="forecast-placeholder glass-card">
+            5-day forecast cards will load here once weather data is fetched.
+          </div>
+        </div>
+      </section>
+
+      <!-- Location Telemetry & Saved/Recent Cities -->
+      <section class="lower-grid" aria-label="Location and Saved Cities">
+        <!-- Location Experience -->
+        <article class="location-card glass-card">
+          <div class="location-card-bg" aria-hidden="true">
+            <img src="./assets/images/telemetry-grid.svg" alt="" class="telemetry-bg-svg">
+          </div>
+          <div class="location-card-content">
+            <div class="card-header-row">
+              <div>
+                <h2 class="section-title">Location Telemetry</h2>
+                <p class="section-subtitle">Geographic coordinates &amp; GPS access</p>
+              </div>
+              <button type="button" id="loc-card-btn" class="btn btn-secondary">
+                Use Current Location
+              </button>
+            </div>
+
+            <div class="coords-grid">
+              <div class="coord-box">
+                <span class="coord-label">Selected City</span>
+                <strong id="loc-city" class="coord-val">—</strong>
+              </div>
+              <div class="coord-box">
+                <span class="coord-label">Country</span>
+                <strong id="loc-country" class="coord-val">—</strong>
+              </div>
+              <div class="coord-box">
+                <span class="coord-label">Latitude &amp; Longitude</span>
+                <strong id="loc-coords" class="coord-val mono">—</strong>
+              </div>
+              <div class="coord-box">
+                <span class="coord-label">Local UTC Offset</span>
+                <strong id="loc-timezone" class="coord-val mono">—</strong>
+              </div>
+            </div>
+
+            <p id="loc-permission-status" class="loc-status">
+              Click "Use Current Location" to detect weather at your GPS coordinates. Permission is never requested automatically.
+            </p>
+          </div>
+        </article>
+
+        <!-- Favorites & Recent Searches -->
+        <article class="saved-card glass-card">
+          <div class="saved-block">
+            <div class="saved-header">
+              <h2 class="section-title">Favorite Cities</h2>
+              <span id="favorites-count" class="count-badge">0</span>
+            </div>
+            <div id="favorites-list" class="pill-list">
+              <p class="empty-hint">No favorite cities saved yet. Click Save on any city.</p>
+            </div>
+          </div>
+
+          <hr class="saved-divider">
+
+          <div class="saved-block">
+            <div class="saved-header">
+              <h2 class="section-title">Recent Searches</h2>
+              <button type="button" id="clear-history-btn" class="text-btn hidden">Clear History</button>
+            </div>
+            <div id="recent-list" class="pill-list">
+              <p class="empty-hint">Your last 5 searched cities will appear here.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        <strong>SKYCAST</strong> &mdash; Weather, Wherever Life Takes You. Powered by
+        <a href="https://openweathermap.org/api" target="_blank" rel="noopener noreferrer">OpenWeatherMap API</a>.
+      </p>
+      <p class="footer-note">
+        Security note: Client-side API keys are visible in browser network requests; for production deployment, route requests through a backend proxy or serverless function.
+      </p>
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
